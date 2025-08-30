@@ -1,0 +1,109 @@
+# 网站配置文件
+# 每个网站的配置包含登录信息和内容抓取规则
+
+# 示例配置 - 请根据实际网站修改
+example_site:
+  name: "示例网站"
+  url: "https://example.com"
+  enabled: false  # 设置为true启用此网站
+  
+  # 登录配置（如果网站需要登录）
+  login_required: false
+  login_url: "https://example.com/login"
+  username_selector: "input[name='username']"
+  password_selector: "input[name='password']"
+  submit_selector: "button[type='submit']"
+  wait_after_login: 3  # 登录后等待时间（秒）
+  
+  # 内容抓取配置
+  content_selectors:
+    title: "h1, .title, .article-title"  # 标题选择器
+    content: ".content, .article-body, .post-content"  # 内容选择器
+    link: "a[href]"  # 链接选择器
+    date: ".date, .publish-time, .created-at"  # 日期选择器
+  
+  # 高级配置
+  scroll_to_load: false  # 是否需要滚动加载更多内容
+  max_scroll_times: 3    # 最大滚动次数
+  extract_detail: false  # 是否进入详情页抓取完整内容
+  max_detail_pages: 5    # 最大详情页数量
+
+# 新浪微博示例（需要登录）
+weibo_example:
+  name: "微博"
+  url: "https://weibo.com"
+  enabled: false
+  
+  login_required: true
+  login_url: "https://weibo.com/login.php"
+  username_selector: "input[name='username']"
+  password_selector: "input[name='password']"
+  submit_selector: ".btn_submit"
+  wait_after_login: 5
+  
+  content_selectors:
+    title: ".txt"
+    content: ".txt"
+    link: ".from a"
+    date: ".from .time"
+  
+  scroll_to_load: true
+  max_scroll_times: 5
+
+# 知乎示例
+zhihu_example:
+  name: "知乎"
+  url: "https://www.zhihu.com"
+  enabled: false
+  
+  login_required: false  # 可以不登录浏览部分内容
+  
+  content_selectors:
+    title: ".ContentItem-title a"
+    content: ".RichContent-inner"
+    link: ".ContentItem-title a"
+    date: ".ContentItem-time"
+  
+  scroll_to_load: true
+  max_scroll_times: 3
+
+# 简书示例
+jianshu_example:
+  name: "简书"
+  url: "https://www.jianshu.com"
+  enabled: false
+  
+  login_required: false
+  
+  content_selectors:
+    title: ".title"
+    content: ".abstract"
+    link: ".title"
+    date: ".time"
+  
+  scroll_to_load: true
+  max_scroll_times: 2
+
+# CSDN示例
+csdn_example:
+  name: "CSDN"
+  url: "https://blog.csdn.net"
+  enabled: false
+  
+  login_required: false
+  
+  content_selectors:
+    title: ".title-article"
+    content: ".article-item-box .content"
+    link: ".title-article"
+    date: ".date"
+  
+  scroll_to_load: false
+
+# 配置说明：
+# 1. enabled: 设置为true启用网站收集
+# 2. login_required: 如果网站需要登录才能访问内容，设置为true
+# 3. 选择器使用CSS选择器语法，可以使用浏览器开发者工具获取
+# 4. 如果浏览器已保存登录信息，程序会自动使用
+# 5. scroll_to_load: 对于无限滚动的页面，设置为true
+# 6. extract_detail: 如果需要进入文章详情页获取完整内容，设置为true

@@ -1,0 +1,43 @@
+browser:
+  headless: false
+  implicit_wait: 10
+  timeout: 30
+  user_agent: ''
+  window_size:
+  - 1920
+  - 1080
+logging:
+  level: INFO
+  log_rotation: daily
+  max_log_files: 10
+network:
+  request_delay: 1
+  retry_delay: 5
+  retry_times: 3
+notification:
+  email:
+    password: your_app_password
+    smtp_port: 587
+    smtp_server: smtp.gmail.com
+    to_email: recipient@gmail.com
+    username: your_email@gmail.com
+  enabled: false
+  notify_on_error: true
+  notify_on_new_content: true
+  notify_on_success: false
+schedule:
+  hour: ''
+  minute: '0'
+  second: '0'
+security:
+  max_concurrent_sites: 3
+  rate_limit_delay: 2
+  user_data_protection: true
+storage:
+  cleanup_days: 30
+  data_dir: data
+  formats:
+  - json
+  - csv
+  - html
+  max_items_per_site: 1000
